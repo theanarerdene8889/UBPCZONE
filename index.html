@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UB PC Zone</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+</head>
+<body>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-monitor">
+        <div class="loader-screen">
+          <span class="loader-hex">0x4F 0xAB 0xE7</span>
+          <span class="loader-hex">0xFF 0x0D 0xC3</span>
+          <div class="loader-ub">UB</div>
+        </div>
+        <div class="loader-stand-wrap">
+          <div class="loader-stand"></div>
+        </div>
+      </div>
+      <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-monitor">
+          <div class="logo-screen">
+            <span class="logo-hex">0x4F 0xAB 0xE7</span>
+            <span class="logo-hex">0xFF 0x0D 0xC3</span>
+            <span class="logo-text">U B</span>
+          </div>
+          <div class="logo-stand"></div>
+          <div class="logo-circuit tl"></div>
+          <div class="logo-circuit tr"></div>
+          <div class="logo-circuit bl"></div>
+          <div class="logo-circuit br"></div>
+        </div>
+        <div class="logo-label">
+          <span class="logo-ub">U B</span>
+          <span class="logo-pc">PC Zone</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Нүүр</a>
+        <a href="#centers">Төвүүд</a>
+        <a href="#map-section">Газрын зураг</a>
+        <a href="#contact">Холбоо барих</a>
+        <a href="#" class="nav-login">Нэвтрэх</a>
+        <button class="theme-toggle" id="themeToggle" title="Гэрэлтэй/Бараан горим">☀️</button>
+      </nav>
+
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="hero-tag">🎮 Ulaanbaatar Gaming Center Finder</span>
+        <h1>Улаанбаатарын <span>PC тоглоомын</span> газруудыг хурдан ол</h1>
+        <p>
+          Байршил, ажиллах цаг, холбоо барих мэдээлэл болон нээлттэй эсэхийг
+          нэг дороос харж, өөрт хамгийн тохирох gaming center-ээ сонго.
+        </p>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Газрын нэр эсвэл дүүргээр хайх..." />
+          <button id="searchBtn">Хайх</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card animate-on-scroll">
+            <h3 id="statCenters">20+</h3>
+            <p>Төв</p>
+          </div>
+          <div class="stat-card animate-on-scroll">
+            <h3 id="statDistricts">9</h3>
+            <p>Дүүрэг</p>
+          </div>
+          <div class="stat-card animate-on-scroll">
+            <h3>24/7</h3>
+            <p>Зарим төв</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="panel-card animate-on-scroll">
+          <p class="panel-label">🔥 Trending center</p>
+          <h3 id="trendName">Dragon PC Center</h3>
+          <p id="trendDistrict">Баянгол дүүрэг</p>
+          <div class="panel-status open">● Нээлттэй</div>
+        </div>
+
+        <div class="panel-card animate-on-scroll">
+          <p class="panel-label">📊 Today</p>
+          <h3>Peak gaming hours</h3>
+          <p>18:00 - 23:00 хооронд ачаалал ихтэй</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="centers-section" id="centers">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-subtitle">Featured centers</p>
+          <h2>Онцлох PC төвүүд</h2>
+        </div>
+        <a href="#" class="view-all" id="viewAll">Бүгдийг харах</a>
+      </div>
+
+      <!-- District filter -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-district="all">Бүгд</button>
+      </div>
+
+      <!-- Sort -->
+      <div class="sort-bar">
+        <label>Эрэмбэлэх:</label>
+        <select id="sortSelect">
+          <option value="rating">Үнэлгээгээр</option>
+          <option value="name">Нэрээр</option>
+          <option value="price-low">Үнэ (бага → их)</option>
+          <option value="price-high">Үнэ (их → бага)</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Cards rendered by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <section class="map-wrapper" id="map-section">
+    <div class="map-split">
+      <!-- Sidebar -->
+      <div class="map-sidebar" id="mapSidebar">
+        <div class="sidebar-search">
+          <span class="sidebar-search-icon">🔍</span>
+          <input type="text" id="mapSearchInput" placeholder="Газар хайх..." />
+        </div>
+
+        <div class="sidebar-categories">
+          <button class="cat-btn active" data-cat="all">🖥️</button>
+          <button class="cat-btn" data-cat="pc">🖥️ PC <span class="cat-count" id="catCountPc">24</span></button>
+        </div>
+
+        <div class="sidebar-tags">
+          <button class="tag-btn active" data-tag="all">🖥️ Game Center</button>
+          <button class="tag-btn" data-tag="playstation">🎮 PlayStation</button>
+          <button class="tag-btn" data-tag="billiard">🎱 Бильярд</button>
+          <button class="tag-btn" data-tag="bowling">🎳 Боулинг</button>
+        </div>
+
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" id="tabList">📋 Жагсаалт (<span id="listCount">23</span>)</button>
+          <button class="tab-btn" id="tabFilter">🔧 Шүүлтүүр</button>
+        </div>
+
+        <div class="sidebar-list" id="sidebarList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-main">
+        <div id="map"></div>
+      </div>
+    </div>
+
+    <!-- Map Stats Bar -->
+    <div class="container">
+      <div class="map-stats" id="mapStats">
+        <div class="map-stat blue">
+          <h3 id="mapStatActive">5+</h3>
+          <p>Active centers</p>
+        </div>
+        <div class="map-stat indigo">
+          <h3 id="mapStatRating">4.7</h3>
+          <p>Avg rating</p>
+        </div>
+        <div class="map-stat teal">
+          <h3 id="mapStatOpen">24/7</h3>
+          <p>Open now</p>
+        </div>
+        <div class="map-stat purple">
+          <h3 id="mapStatDistricts">3+</h3>
+          <p>Districts</p>
+        </div>
+        <div class="map-stat amber">
+          <h3>30m</h3>
+          <p>Avg distance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-subtitle">Contact</p>
+          <h2>Холбоо барих</h2>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="Таны нэр" required />
+          <input type="email" placeholder="И-мэйл хаяг" required />
+          <textarea placeholder="Мессеж бичих..." rows="5" required></textarea>
+          <button type="submit">Илгээх</button>
+        </form>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <h4>Хаяг</h4>
+              <p>Улаанбаатар, Монгол</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📧</span>
+            <div>
+              <h4>И-мэйл</h4>
+              <p>info@ubpczone.mn</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <div>
+              <h4>Утас</h4>
+              <p>+976 9911 2233</p>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="#" class="social-btn" title="Facebook">FB</a>
+            <a href="#" class="social-btn" title="Instagram">IG</a>
+            <a href="#" class="social-btn" title="Twitter">TW</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <h3>UB PC Zone</h3>
+        <p>Улаанбаатарын PC тоглоомын төвүүдийн байршлын веб.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Нүүр</a>
+        <a href="#centers">Төвүүд</a>
+        <a href="#map-section">Газрын зураг</a>
+        <a href="#contact">Холбоо барих</a>
+      </div>
+      <div>
+        <p>© 2026 UB PC Zone. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" title="Дээшээ">↑</button>
+
+  <!-- Detail Modal -->
+  <div class="detail-modal" id="detailModal">
+    <div class="detail-overlay"></div>
+    <div class="detail-box">
+      <button class="detail-close">&times;</button>
+      <div class="detail-content" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="login-modal" id="loginModal">
+    <div class="login-overlay"></div>
+    <div class="login-box">
+      <button class="login-close">&times;</button>
+      <h2>Нэвтрэх</h2>
+      <form class="login-form" id="loginForm">
+        <input type="text" placeholder="Нэвтрэх нэр" required />
+        <input type="password" placeholder="Нууц үг" required />
+        <button type="submit">Нэвтрэх</button>
+        <p class="login-note">Бүртгэлгүй бол <a href="#" id="switchToRegister">бүртгүүлэх</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="register-modal" id="registerModal">
+    <div class="register-overlay"></div>
+    <div class="register-box">
+      <button class="register-close">&times;</button>
+      <div class="register-header">
+        <span class="register-icon">📝</span>
+        <h2>Бүртгүүлэх</h2>
+      </div>
+      <form class="register-form" id="registerForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Нууц үг</label>
+          <input type="password" id="regPassword" placeholder="Нууц үг оруулах" required />
+        </div>
+        <div class="form-group">
+          <label>Нууц үг давтах</label>
+          <input type="password" id="regPasswordConfirm" placeholder="Нууц үг давтах" required />
+        </div>
+        <p class="register-error" id="registerError"></p>
+        <button type="submit">Бүртгүүлэх</button>
+        <p class="register-note">Бүртгэлтэй юу? <a href="#" id="switchToLogin">Нэвтрэх</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
